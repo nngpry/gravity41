@@ -27,8 +27,7 @@ jobs:
 
       - name: Extract Source ZIP
         run: |
-          unzip -o GRAVITY_RENTAL_POS_Source_100KB.zip
-
+          unzip -o Gravity4_FIXED.zip
       - name: Build APK Kasir
         run: gradle :cashier:assembleDebug
 
