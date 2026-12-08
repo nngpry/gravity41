@@ -1,0 +1,44 @@
+name: GRAVITY RENTAL APK BUILDER
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Extract Source ZIP
+        run: |
+          unzip -o GRAVITY_RENTAL_POS_Source_100KB.zip
+
+      - name: Build APK Kasir
+        run: gradle :cashier:assembleDebug
+
+      - name: Build APK TV Agent
+        run: gradle :tvagent:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GRAVITY-RENTAL-APK
+          path: |
+            cashier/build/outputs/apk/debug/*.apk
+            tvagent/build/outputs/apk/debug/*.apk
